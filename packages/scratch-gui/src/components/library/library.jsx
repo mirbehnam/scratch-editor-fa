@@ -238,6 +238,7 @@ class LibraryComponent extends React.Component {
         this.setState({filterQuery: ''});
     }
     getItemName (dataItem) {
+        if (dataItem.downloadedSpriteUrl) return dataItem.name;
         if (!dataItem.name) return '';
         if (typeof dataItem.name === 'string') {
             return this.props.getItemName ? this.props.getItemName(dataItem.name) : dataItem.name;
@@ -262,7 +263,7 @@ class LibraryComponent extends React.Component {
         ));
     }
     constructKey (data) {
-        return typeof data.name === 'string' ? data.name : data.rawURL;
+        return data.downloadedSpriteUrl || (typeof data.name === 'string' ? data.name : data.rawURL);
     }
     scrollToTop () {
         this.filteredDataRef.scrollTop = 0;

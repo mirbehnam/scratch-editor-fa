@@ -23,6 +23,8 @@ const mergeEditorMessages = (interfaceMessages, extensionMessages, paintEditorMe
 
 const localeMessageOverrides = {
     ar: {
+        'gui.spriteLibrary.downloaded': 'تم تنزيلها',
+        'gui.spriteLibrary.downloadFailed': 'تعذر فتح هذه الشخصية المنزلة.',
         ...packagerMessages.ar,
         'gui.menuBar.package': 'إنشاء ملف المشروع',
         'gui.qualityRun.title': 'تشغيل بجودة عالية',
@@ -35,6 +37,8 @@ const localeMessageOverrides = {
         'gui.sharedMessages.loadFromComputerTitle': 'تحميل من جهاز الكمبيوتر'
     },
     fa: {
+        'gui.spriteLibrary.downloaded': 'دانلودی‌ها',
+        'gui.spriteLibrary.downloadFailed': 'بازکردن این شکلک دانلودشده انجام نشد.',
         ...packagerMessages.fa,
         'gui.menuBar.package': 'ساخت خروجی پروژه',
         'gui.qualityRun.title': 'اجرای با کیفیت',

@@ -1,3 +1,7 @@
+import {localizeDownloadedItem, downloadedFirst} from '../lib/downloaded-item-name';
+import {loadDownloadedMedia, addDownloadedMedia} from '../lib/downloaded-media';
+import {downloadedTag} from '../lib/downloaded-sprites';
+import log from '../lib/log';
 import bindAll from 'lodash.bindall';
 import PropTypes from 'prop-types';
 import React from 'react';
@@ -26,6 +30,7 @@ const messages = defineMessages({
 class BackdropLibrary extends React.Component {
     constructor (props) {
         super(props);
+        this.state = {downloaded: []};
         bindAll(this, [
             'handleItemSelect',
             'getItemName',
@@ -33,7 +38,22 @@ class BackdropLibrary extends React.Component {
         ]);
         this.processedBackdrops = {};
     }
+    componentDidMount () {
+        this.downloadedMounted = true;
+        loadDownloadedMedia('backdrops').then(downloaded => {
+            if (this.downloadedMounted) this.setState({downloaded});
+        })
+            .catch(error => log.warn('Downloaded media catalog failed', error));
+    }
+    componentWillUnmount () {
+        this.downloadedMounted = false;
+    }
     handleItemSelect (item) {
+        if (item.downloadedMedia) {
+            return addDownloadedMedia(this.props.vm, item, 'backdrops')
+                .then(() => { })
+                .catch(error => log.error('Downloaded media import failed', item.name, error));
+        }
         const vmBackdrop = {
             name: this.getItemName(item.name),
             rotationCenterX: item.rotationCenterX,
@@ -62,11 +82,12 @@ class BackdropLibrary extends React.Component {
         const mergedAssets = this.mergeDynamicAssets();
         return (
             <LibraryComponent
-                data={mergedAssets}
+                data={downloadedFirst([...mergedAssets, ...this.state.downloaded.map(item =>
+                    localizeDownloadedItem(item, this.props.intl.locale))])}
                 getItemName={this.getItemName}
                 id="backdropLibrary"
                 storage={this.props.storage}
-                tags={backdropTags}
+                tags={this.state.downloaded.length ? [downloadedTag, ...backdropTags] : backdropTags}
                 title={this.props.intl.formatMessage(messages.libraryTitle)}
                 onItemSelected={this.handleItemSelect}
                 onRequestClose={this.props.onRequestClose}

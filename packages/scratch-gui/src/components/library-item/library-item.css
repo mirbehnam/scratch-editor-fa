@@ -200,3 +200,37 @@
     height: 1.25rem;
     z-index: 1;
 }
+
+.library-item-name {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.library-item-name-measure {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: nowrap;
+    width: max-content;
+    font-size: 1rem;
+}
+
+.library-item-name-text {
+    display: block;
+}
+
+.library-item-name-wrapped {
+    font-size: 0.75rem;
+    line-height: 1.15;
+    white-space: normal;
+    transform: translateY(-0.2rem);
+    max-height: 2.3em;
+    overflow-wrap: anywhere;
+}
+
+.library-item-name-wrapped .library-item-name-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}

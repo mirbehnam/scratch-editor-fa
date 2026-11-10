@@ -21,6 +21,15 @@ jest.mock('../../../src/components/scratch-image/scratch-image.jsx', () => {
 });
 
 describe('LibraryItemComponent', () => {
+    beforeAll(() => {
+        global.ResizeObserver = class {
+            observe () {}
+            disconnect () {}
+        };
+        Object.defineProperty(document, 'fonts', {configurable: true, value: {ready: Promise.resolve()}});
+    });
+    afterAll(() => { delete global.ResizeObserver; });
+
     const handlers = {
         onBlur: jest.fn(),
         onClick: jest.fn(),

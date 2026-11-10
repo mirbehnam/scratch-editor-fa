@@ -1,3 +1,4 @@
+import LibraryItemName from './library-item-name.jsx';
 import {defineMessages, FormattedMessage, injectIntl} from 'react-intl';
 import PropTypes from 'prop-types';
 import bindAll from 'lodash.bindall';
@@ -178,7 +179,7 @@ class LibraryItemComponent extends React.PureComponent {
                         {this.renderImage(styles.libraryItemImage, this.props.iconSource)}
                     </Box>
                 </Box>
-                <span className={styles.libraryItemName}>{this.props.name}</span>
+                <LibraryItemName name={this.props.name} />
                 {this.props.showPlayButton ? (
                     <PlayButton
                         isPlaying={this.props.isPlaying}

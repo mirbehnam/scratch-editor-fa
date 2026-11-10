@@ -1,4 +1,4 @@
-#ifndef AppVersion
+﻿#ifndef AppVersion
     #error AppVersion is required
 #endif
 #ifndef SourceDir
@@ -47,6 +47,11 @@ ArchitecturesInstallIn64BitMode=x64compatible
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[Dirs]
+Name: "{app}\downloaded_backdrops"; Flags: uninsneveruninstall
+Name: "{app}\downloaded_sounds"; Flags: uninsneveruninstall
+Name: "{app}\downloaded_sprites"; Flags: uninsneveruninstall
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs

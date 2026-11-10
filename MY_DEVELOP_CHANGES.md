@@ -417,3 +417,16 @@ lint کدها خطای محتوایی نداشت؛ اجرای خام در این
 اعتبارسنجی: ۷۳ مجموعه، ۴۰۵ تست واحد و ۱۳ snapshot موفق؛ یک تست قدیمی skip است. استخراج i18n و lint فایل‌های تغییرکرده موفق بود. مرورگر آفلاین برای فارسی، عربی و انگلیسی، پریست/Advanced، بایت‌های HTML، ذخیره/اشتراک، پخش ایزوله، رفرش، بستن و پاک‌شدن snapshot را تأیید کرد. برنامهٔ واقعی Windows در هر دو معماری x64/ia32 مسیر file، ذخیره در Downloads، بازکردن پنجرهٔ اشتراک و پخش/رفرش/بستن را با موفقیت گذراند. ساخت وب و هر دو نصب‌کننده با `npm run build:android` انجام شد و خروجی به assets کلاینت Android منتقل شد.
 
 تأیید نهایی دستگاه — ۲۰۲۶/۱۱/۰۴: هر دو بیلد در assets اندروید قرار گرفتند و APK ترکیبی روی گوشی متصل نصب شد. آزمون واقعی کتابخانهٔ HTML (تب پیش‌فرض SB3، تب HTML، اشتراک، اجرای بدون ادیتور و حفظ فایل ذخیره‌شده پس از بستن) موفق شد. آزمون پکیجر اندروید نیز ساخت آفلاین، ذخیرهٔ خصوصی، پل نداشتن پخش‌کننده، هدایت کیبورد، نوار تمام‌صفحه، رفرش و بازگشت به ادیتور را تأیید کرد. مشکل رفرش پس از custom fullscreen با نگه‌داشتن WebView متصل و نمایش custom view روی آن برطرف شد. ۱۵۶ تست واحد Android موفق‌اند؛ ۳۳۰۱ فایل منطقی assets با بایت‌های APK و manifest رسانهٔ مشترک تطبیق داده شدند.
+
+
+## Downloaded sprites
+
+See [docs/DOWNLOADED_SPRITES.md](docs/DOWNLOADED_SPRITES.md) for the persistent Android folder, read-only host API, Windows executable-adjacent folder, sample sprite and build contracts. Preserve this library during asset replacement and upstream updates.
+
+Downloaded backdrop and sound folders now share the host-only library integration; see docs/DOWNLOADED_SPRITES.md for supported formats and persistent storage paths.
+
+## نام‌های بلند در گالری
+
+نام کارت‌های معمولی گالری با عرض واقعی متن و ResizeObserver اندازه‌گیری می‌شود. نام‌های بلند با فونت ۰٫۷۵ rem، حداکثر دو خط و کمی بالاتر نمایش داده می‌شوند؛ ابعاد کارت و تصویر تغییر نمی‌کنند. پس از تغییر زبان، بارگذاری فونت یا تغییر عرض، اندازه دوباره محاسبه می‌شود. نام کامل در title باقی می‌ماند. کارت‌های ویژهٔ افزونه‌ها تغییر نکرده‌اند.
+
+اعتبارسنجی این تغییر: بیلد آفلاین هر دو ادیتور، انتقال ورودی‌های خام به Android assets و ساخت Website Debug APK موفق بود. تست GalleryNamesDeviceTest روی گوشی 2412DPC0AG برای هر دو موتور، گالری صدا و شکلک، کاهش فونت و حداکثر دو خط بدون تغییر ابعاد کارت را بررسی کرد؛ همچنین جدا بودن نشانک و پخش توربو در fa/ar/en تأیید شد. واحد اندازه‌گیری متن و lint مؤلفهٔ جدید نیز موفق‌اند.

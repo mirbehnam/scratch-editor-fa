@@ -1,3 +1,4 @@
+const {createDownloadedSprites} = require('./downloaded-sprites.cjs');
 /* global __dirname, console, process */
 
 const {app, BrowserWindow, dialog, ipcMain, session, shell} = require('electron');
@@ -29,6 +30,18 @@ const createWindow = () => {
     const exporter = createPackagerExporter({downloads: app.getPath('downloads'),
         cache: path.join(app.getPath('temp'), 'ScratchFarsi-packager'),
         shareFile});
+    const downloadedSprites = createDownloadedSprites(path.join(path.dirname(process.execPath), 'downloaded_sprites'));
+    downloadedSprites.prepare().catch(error => console.error('Cannot create downloaded sprite directory:', error));
+    ipcMain.handle('downloaded-sprites', async (event, message) => {
+        if (event.sender !== mainWindow.webContents || event.senderFrame !== mainWindow.webContents.mainFrame) {
+            throw new Error('Untrusted export sender');
+        }
+        const url = new URL(event.senderFrame.url);
+        if (url.protocol !== 'file:' || path.resolve(fileURLToPath(url)) !== entryPath) {
+            throw new Error('Untrusted export sender');
+        }
+        return downloadedSprites.request(message);
+    });
     ipcMain.handle('packager-export', async (event, message) => {
         if (event.sender !== mainWindow.webContents || event.senderFrame !== mainWindow.webContents.mainFrame) {
             throw new Error('Untrusted export sender');
@@ -41,6 +54,7 @@ const createWindow = () => {
     });
     mainWindow.on('closed', () => {
         ipcMain.removeHandler('packager-export');
+        ipcMain.removeHandler('downloaded-sprites');
         exporter.dispose().catch(error => console.warn('Packager cleanup failed:', error));
         stopShareHelpers();
     });

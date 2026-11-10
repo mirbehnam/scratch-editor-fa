@@ -151,8 +151,10 @@ const prepareArchitecture = async (architecture, version) => {
     await mkdir(appDirectory, {recursive: true});
     await cp(buildDirectory, path.join(appDirectory, 'build'), {recursive: true});
     await cp(path.join(desktopDirectory, 'main.cjs'), path.join(appDirectory, 'main.cjs'));
+    await cp(path.join(desktopDirectory, 'downloaded-sprite-examples'),
+        path.join(architectureDirectory, 'downloaded_sprites'), {recursive: true});
     await cp(path.join(desktopDirectory, 'window-config.cjs'), path.join(appDirectory, 'window-config.cjs'));
-    for (const filename of ['preload.cjs', 'packager-export.cjs', 'share-file.cjs', 'share-file.ps1']) {
+    for (const filename of ['preload.cjs', 'packager-export.cjs', 'share-file.cjs', 'share-file.ps1', 'downloaded-sprites.cjs']) {
         await cp(path.join(desktopDirectory, filename), path.join(appDirectory, filename));
     }
     await cp(path.join(desktopDirectory, 'icon.png'), path.join(appDirectory, 'icon.png'));

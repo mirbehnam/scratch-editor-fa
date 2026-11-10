@@ -1,3 +1,8 @@
+import {localizeDownloadedItem, downloadedFirst} from '../lib/downloaded-item-name';
+import {
+    downloadedTag, loadDownloadedSprites, addDownloadedSprite
+} from '../lib/downloaded-sprites';
+import log from '../lib/log';
 import bindAll from 'lodash.bindall';
 import PropTypes from 'prop-types';
 import React from 'react';
@@ -17,6 +22,11 @@ import LibraryComponent from '../components/library/library.jsx';
 import {GUIStoragePropType} from '../gui-config';
 
 const messages = defineMessages({
+    downloadFailed: {
+        id: 'gui.spriteLibrary.downloadFailed',
+        defaultMessage: 'This downloaded sprite could not be opened.',
+        description: 'Error when a downloaded sprite file cannot be loaded'
+    },
     libraryTitle: {
         defaultMessage: 'Choose a Sprite',
         description: 'Heading for the sprite library',
@@ -33,8 +43,27 @@ class SpriteLibrary extends React.PureComponent {
             'mergeDynamicAssets'
         ]);
         this.processedSprites = {};
+        this.state = {downloaded: []};
+    }
+    componentDidMount () {
+        this.mounted = true;
+        loadDownloadedSprites().then(downloaded => {
+            if (this.mounted) this.setState({downloaded});
+        })
+            .catch(error => log.warn('SpriteLibrary: cannot load downloaded catalog', error));
+    }
+    componentWillUnmount () {
+        this.mounted = false;
     }
     handleItemSelect (item) {
+        if (item.downloadedSpriteUrl) {
+            addDownloadedSprite(this.props.vm, item).then(() => this.props.onActivateBlocksTab())
+                .catch(error => {
+                    log.warn('SpriteLibrary: cannot add downloaded sprite', item.downloadedSpriteUrl, error);
+                    alert(this.props.intl.formatMessage(messages.downloadFailed)); // eslint-disable-line no-alert
+                });
+            return;
+        }
         // Randomize position of library sprite
         randomizeSpritePosition(item);
         const localizedItem = {
@@ -59,14 +88,15 @@ class SpriteLibrary extends React.PureComponent {
         return this.processedSprites.data;
     }
     render () {
-        const data = this.mergeDynamicAssets();
+        const data = [...this.mergeDynamicAssets(), ...this.state.downloaded.map(item =>
+            localizeDownloadedItem(item, this.props.intl.locale))];
         return (
             <LibraryComponent
-                data={data}
+                data={downloadedFirst(data)}
                 getItemName={this.getItemName}
                 id="spriteLibrary"
                 storage={this.props.storage}
-                tags={spriteTags}
+                tags={this.state.downloaded.length ? [downloadedTag, ...spriteTags] : spriteTags}
                 title={this.props.intl.formatMessage(messages.libraryTitle)}
                 onItemSelected={this.handleItemSelect}
                 onRequestClose={this.props.onRequestClose}

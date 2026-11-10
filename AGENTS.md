@@ -203,3 +203,10 @@ The sibling `../auto-builder/README.md` describes the local Windows build tool.
 When changing Android/Windows build commands, outputs, prerequisites or asset
 contracts, update Auto Builder and its safety checks and documentation as well.
 The Android host owns shared-media deduplication; do not deduplicate its raw inputs.
+
+
+## Downloaded sprites
+
+See [docs/DOWNLOADED_SPRITES.md](docs/DOWNLOADED_SPRITES.md) for the persistent Android folder, read-only host API, Windows executable-adjacent folder, sample sprite and build contracts. Preserve this library during asset replacement and upstream updates.
+
+Downloaded backdrops and sounds share the persistent downloaded library contract; see docs/DOWNLOADED_SPRITES.md. Preserve all three host folders when replacing editor assets.
