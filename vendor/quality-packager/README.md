@@ -37,3 +37,11 @@ Save, Share and Run directly. Both adapters share the host export protocol and
 player lifecycle; do not create a second VM inside the editor. The manual snapshot
 is temporary IndexedDB state and is removed on close. Windows native exports
 accept requests only from the trusted editor main frame via the preload.
+
+## کنترلر لمسی در فایل HTML
+
+از **فایل ← ساخت خروجی پروژه**، گزینهٔ **افزودن کنترلر** بالای «تنظیمات پیشرفته» را بزنید. جوی‌استیک چپ، جوی‌استیک راست و دکمه‌های بازی را می‌توان مستقل روشن کرد. هر جوی‌استیک چهار کلید جهت‌دار را در هشت جهت می‌فرستد. دکمه‌ها می‌توانند حروف انگلیسی، اعداد، جهت‌ها و SPACE باشند. پنل دکمه‌ها با چیدمان پیش‌فرض اندروید شروع می‌شود و تا ده کلید می‌پذیرد. تغییر کیفیت تنظیمات کنترلر را حفظ می‌کند.
+
+طرح گرد هشت‌قطاعی، رنگ‌ها و اندازه‌ها از گیم‌پد بومی اندروید گرفته شده‌اند. موقع اجرا، دستهٔ ⠿ برای کشیدن پنل، × برای پنهان کردن و 🎮 برای بازگرداندن پنل است. جهت مورب دو کلید را نگه می‌دارد و جوی‌استیک و دکمه‌ها با لمس هم‌زمان کار می‌کنند. HTML صادرشده همهٔ کد و استایل کنترلر را درون خودش دارد و با «اجرای مستقیم» یا به‌صورت آفلاین در مرورگر کار می‌کند. خروجی بدون کنترلر گزینهٔ پیش‌فرض است.
+
+منبع این قابلیت در `toolchain/vendor/packager/src/p4/TouchControllerOptions.svelte` و فایل‌های `touch-controller*` در `toolchain/vendor/packager/src/packager/` است. هنگام همگام‌سازی با ویرایشگر توربو، فرم، ترجمه‌ها و کد خروجی را در هر دو مخزن هماهنگ کنید و `node rebuild.mjs` را اجرا کنید تا runtime و SHA256 آن با سورس به‌روز شوند.

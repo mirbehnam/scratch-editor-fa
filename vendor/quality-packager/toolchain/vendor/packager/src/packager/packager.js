@@ -12,6 +12,9 @@ import {OutdatedPackagerError} from '../common/errors';
 import {darken} from './colors';
 import {Adapter} from './adapter';
 import encodeBigString from './encode-big-string';
+import {defaultController, getTouchController} from './touch-controller-options';
+import touchControllerScript from './touch-controller.js';
+import touchControllerStyle from './touch-controller.css';
 
 const PROGRESS_LOADED_SCRIPTS = 0.1;
 
@@ -1262,6 +1265,10 @@ cd "$(dirname "$0")"
     this.ensureNotAborted();
     await this.loadResources();
     this.ensureNotAborted();
+    const touchController = this.options.target === 'html' ?
+      getTouchController(this.options.controller, this.touchControllerLabels) : null;
+    const startController = touchController ?
+      'mountTouchController(scaffolding.vm, ' + stringifyForInlineScript(touchController) + ');' : '';
     const html = encodeBigString`<!DOCTYPE html>
 <!-- Created with ${WEBSITE} -->
 <html>
@@ -1409,6 +1416,7 @@ cd "$(dirname "$0")"
     .sc-monitor-row-value-editing .sc-monitor-row-value-outer {
       background-color: ${darken(this.options.monitors.listColor)};
     }
+    ${touchController ? touchControllerStyle : ''}
     ${this.options.custom.css}
   </style>
   <meta name="theme-color" content="${this.options.appearance.background}">
@@ -1680,6 +1688,7 @@ cd "$(dirname "$0")"
   </script>` : ''}
   ${await this.generateGetProjectData()}
   <script>
+    ${touchController ? touchControllerScript : ''}
     const run = async () => {
       const projectData = await getProjectData();
       await scaffolding.loadProject(projectData);
@@ -1687,12 +1696,14 @@ cd "$(dirname "$0")"
       loadingScreen.hidden = true;
       if (${this.options.autoplay}) {
         scaffolding.start();
+        ${startController}
       } else {
         launchScreen.hidden = false;
         launchScreen.addEventListener('click', () => {
           launchScreen.hidden = true;
           scaffolding.start();
-        });
+          ${startController}
+        }, {once: true});
         launchScreen.focus();
       }
     };
@@ -1781,6 +1792,7 @@ Packager.usesUnsafeOptions = (options) => {
 };
 
 Packager.DEFAULT_OPTIONS = () => ({
+  controller: defaultController(),
   turbo: false,
   interpolation: false,
   framerate: 30,

@@ -694,6 +694,36 @@
     }
   },
   "embedded": {
+    "controller": {
+      "string": "Add controller"
+    },
+    "controllerLeft": {
+      "string": "Left joystick"
+    },
+    "controllerRight": {
+      "string": "Right joystick"
+    },
+    "controllerActions": {
+      "string": "Action buttons"
+    },
+    "controllerKey": {
+      "string": "Key"
+    },
+    "controllerAddKey": {
+      "string": "Add key"
+    },
+    "controllerRemoveKey": {
+      "string": "Remove {key}"
+    },
+    "controllerClose": {
+      "string": "Hide controller panel"
+    },
+    "controllerRestore": {
+      "string": "Show hidden controllers"
+    },
+    "controllerSpace": {
+      "string": "Space"
+    },
     "quality": {
       "string": "Playback quality"
     },

@@ -5,6 +5,7 @@
   import {_} from '../locales/';
   import {slide, fade} from 'svelte/transition';
   import Section from './Section.svelte';
+  import TouchControllerOptions from './TouchControllerOptions.svelte';
   import Button from '../p4/Button.svelte';
   import ImageInput from './ImageInput.svelte';
   import LearnMore from './LearnMore.svelte';
@@ -57,7 +58,7 @@
   let building = false;
   let disposed = false;
   let buildController;
-  $: selectedPreset = identifyQualityPreset($options, defaultOptions);
+  $: selectedPreset = identifyQualityPreset({...$options, controller: defaultOptions.controller}, defaultOptions);
   const resetResult = () => { result = null; };
   $: $options, resetResult(), currentTask.abort();
 
@@ -105,6 +106,14 @@
     const packager = new Packager();
     packager.options = {...options, target: 'html'};
     packager.project = projectData.project;
+    packager.touchControllerLabels = {
+      left: $_('embedded.controllerLeft'),
+      right: $_('embedded.controllerRight'),
+      actions: $_('embedded.controllerActions'),
+      close: $_('embedded.controllerClose'),
+      restore: $_('embedded.controllerRestore'),
+      space: $_('embedded.controllerSpace')
+    };
 
     task.addEventListener('abort', () => {
       packager.abort();
@@ -144,7 +153,10 @@
     return result;
   };
 
-  const selectPreset = quality => setOptions(createQualityPreset(defaultOptions, quality));
+  const selectPreset = quality => setOptions({
+    ...createQualityPreset(defaultOptions, quality),
+    controller: $options.controller
+  });
 
   const pack = async () => {
     if (building) return;
@@ -155,7 +167,8 @@
     const task = new Task();
     task.whenAbort(() => buildController.abort());
     try {
-      const output = await task.do(runPackager(task, deepClone($options)));
+      const buildOptions = automaticBuild ? createQualityPreset(defaultOptions, 'high') : deepClone($options);
+      const output = await task.do(runPackager(task, buildOptions));
       if (!automaticBuild) await waitForMinimumBuildTime(started, buildController.signal);
       result = output;
       task.done();
@@ -173,7 +186,6 @@
 
   onMount(() => {
     if (automaticBuild) {
-      selectPreset('high');
       tick().then(() => { if (!disposed) pack(); });
     }
   });
@@ -344,6 +356,8 @@
   </div>
   {#if !selectedPreset}<p class="custom-preset">{$_('embedded.customized')}</p>{/if}
 </Section>
+
+<TouchControllerOptions bind:controller={$options.controller} />
 
 <details class="advanced-controls">
   <summary>{$_('embedded.advanced')}</summary>

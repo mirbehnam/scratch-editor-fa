@@ -68,6 +68,8 @@ WebView برنامه با User-Agent ویندوز اجرا می‌شود؛ تش�
 گزینهٔ «ساخت خروجی پروژه» در منوی فایل، snapshot پروژهٔ فعلی را به همان پکیجر محلی اجرای با کیفیت می‌دهد؛ پروژهٔ اصلی و VM ادیتور تغییر نمی‌کنند. پریست‌ها، تنظیمات پیشرفته، ذخیره، اشتراک‌گذاری و اجرای مستقیم با توربو یکسان‌اند. تأخیر حداقل پنج ثانیه فقط برای ساخت دستی است. پل ذخیرهٔ Windows فقط از main frame دقیق ادیتور درخواست می‌پذیرد؛ iframe پخش sandbox است. در Android فایل HTML ذخیره‌شده متعلق به کتابخانهٔ خصوصی است، نه cache موقت پخش.
 
 
+گزینهٔ «افزودن کنترلر» در ساخت دستی HTML بالای تنظیمات پیشرفته قرار دارد. هر دو جوی‌استیک و پنل دکمه‌ها داخل خروجی آفلاین اجرا می‌شوند. انتخاب کنترلر مستقل از کیفیت است و ورودی آن به VM همان فایل می‌رسد. منبع، runtime و هش‌های Packager را طبق [راهنمای Packager محلی](vendor/quality-packager/README.md) با هم به‌روز کنید.
+
 ## Downloaded sprites
 
 Preserve the Android private downloaded-sprite catalog and the Windows executable-adjacent `downloaded_sprites` folder. Both editors import complete `.sprite3` archives through read-only host APIs. See [docs/DOWNLOADED_SPRITES.md](docs/DOWNLOADED_SPRITES.md).

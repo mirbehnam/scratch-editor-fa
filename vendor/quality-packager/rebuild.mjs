@@ -20,7 +20,15 @@ function scan(directory, prefix = '') {
         const name = prefix + entry.name;
         const file = path.join(directory, entry.name);
         if (entry.isDirectory()) scan(file, name + '/');
-        else hashes[name] = createHash('sha256').update(readFileSync(file)).digest('hex');
+        else {
+            let data = readFileSync(file);
+            if (entry.name === 'LICENSE' || /\.(html|js|json|md|svg|txt)$/.test(entry.name)) {
+                // Match the checkout line endings recorded in .gitattributes.
+                data = Buffer.from(data.toString('utf8').replace(/\r\n/g, '\n'));
+                writeFileSync(file, data);
+            }
+            hashes[name] = createHash('sha256').update(data).digest('hex');
+        }
     }
 }
 scan(path.join(root, 'runtime'));

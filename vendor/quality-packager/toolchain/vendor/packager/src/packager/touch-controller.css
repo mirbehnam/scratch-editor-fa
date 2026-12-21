@@ -1,0 +1,130 @@
+.sfc {
+  position: fixed;
+  inset: 8px;
+  inset: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  font: 700 15px system-ui, sans-serif;
+  color: white;
+}
+.sfc [hidden] { display: none !important; }
+.sfc-side {
+  position: absolute;
+  bottom: 0;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.sfc-left { left: 0; align-items: flex-start; }
+.sfc-right { right: 0; align-items: flex-end; }
+.sfc-panel {
+  box-sizing: border-box;
+  pointer-events: auto;
+  position: relative;
+  border-radius: 11px;
+  background: #211b3588;
+  box-shadow: inset 0 0 0 1px #ffffff38;
+  overflow: hidden;
+}
+.sfc-panel:focus-within, .sfc-panel:hover { z-index: 1; }
+.sfc-stick { width: 140px; flex: none; }
+.sfc-actions { width: 146px; display: flex; flex-direction: column; min-height: 0; }
+.sfc-stick:not([hidden]) + .sfc-actions { margin-top: 6px; }
+.sfc-bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 25px;
+  flex: none;
+  padding-left: 8px;
+  background: #332a4e88;
+  cursor: grab;
+  touch-action: none;
+}
+.sfc-grip { color: #ffffff9e; }
+.sfc button {
+  box-sizing: border-box;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.sfc button:focus-visible { outline: 2px solid #70dcc2; outline-offset: -2px; }
+.sfc .sfc-close {
+  padding: 0;
+  width: 25px;
+  height: 25px;
+  border: none;
+  background: transparent;
+  font-size: 17px;
+}
+.sfc-wheel {
+  display: block;
+  width: 124px;
+  height: 124px;
+  margin: 8px;
+  cursor: pointer;
+  touch-action: none;
+}
+.sfc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 38px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.sfc .sfc-key {
+  width: 100%;
+  height: 38px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #00000029;
+  border-radius: 8px;
+  background: #3e345855;
+  font-size: 21px;
+  font-weight: 900;
+  touch-action: none;
+  transition: transform 110ms, background-color 90ms;
+}
+.sfc .sfc-space { height: 31px; font-size: 10px; }
+.sfc .sfc-pressed { background: #4c97ff; transform: scale(.91); transition: transform 70ms, background-color 90ms; }
+.sfc-arrow {
+  width: 25px;
+  height: 25px;
+  background: currentColor;
+  clip-path: polygon(50% 8%, 94% 51%, 65% 51%, 65% 92%, 35% 92%, 35% 51%, 6% 51%);
+}
+.sfc .sfc-restore {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff38;
+  border-radius: 11px;
+  background: #211b35d9;
+}
+@media (min-width: 460px) {
+  .sfc-right { flex-direction: row-reverse; align-items: flex-end; }
+  .sfc-stick:not([hidden]) + .sfc-actions { margin: 0 6px 0 0; }
+}
+@media (max-height: 430px) and (max-width: 459px) {
+  .sfc-stick:not([hidden]) + .sfc-actions {
+    min-height: 66px;
+    max-height: calc(100vh - 192px);
+    max-height: calc(100dvh - 192px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sfc .sfc-key { transition: none; }
+}

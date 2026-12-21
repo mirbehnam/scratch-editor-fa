@@ -555,6 +555,46 @@
     "نمایش استاندارد با پردازش سبک‌تر.",
     "عرض قياسي باستهلاك معالجة أقل."
   ],
+  "embedded.controller": [
+    "افزودن کنترلر",
+    "إضافة وحدات تحكم"
+  ],
+  "embedded.controllerLeft": [
+    "جوی‌استیک سمت چپ",
+    "عصا التحكم اليسرى"
+  ],
+  "embedded.controllerRight": [
+    "جوی‌استیک سمت راست",
+    "عصا التحكم اليمنى"
+  ],
+  "embedded.controllerActions": [
+    "دکمه‌های بازی",
+    "أزرار اللعب"
+  ],
+  "embedded.controllerKey": [
+    "کلید",
+    "المفتاح"
+  ],
+  "embedded.controllerAddKey": [
+    "افزودن کلید",
+    "إضافة مفتاح"
+  ],
+  "embedded.controllerRemoveKey": [
+    "حذف {key}",
+    "إزالة {key}"
+  ],
+  "embedded.controllerClose": [
+    "پنهان کردن پنل کنترلر",
+    "إخفاء لوحة التحكم"
+  ],
+  "embedded.controllerRestore": [
+    "نمایش کنترلرهای پنهان",
+    "إظهار وحدات التحكم المخفية"
+  ],
+  "embedded.controllerSpace": [
+    "فاصله",
+    "المسافة"
+  ],
   "embedded.advanced": [
     "تنظیمات پیشرفته",
     "الإعدادات المتقدمة"

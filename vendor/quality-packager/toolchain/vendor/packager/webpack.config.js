@@ -156,6 +156,7 @@ const makeWebsite = () => ({
   },
   module: {
     rules: [
+      {test: /touch-controller\.(css|js)$/, loader: 'raw-loader'},
       {
         test: /\.png|\.svg$/i,
         use: isStandalone ? {
@@ -233,6 +234,7 @@ const makeNode = () => ({
   },
   module: {
     rules: [
+      {test: /touch-controller\.(css|js)$/, loader: 'raw-loader'},
       {
         test: /\.png|\.svg$/i,
         use: 'file-loader'
