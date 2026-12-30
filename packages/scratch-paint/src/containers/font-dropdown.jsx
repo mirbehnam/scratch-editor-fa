@@ -6,6 +6,8 @@ import React from 'react';
 
 import FontDropdownComponent from '../components/font-dropdown/font-dropdown.jsx';
 import Fonts from '../lib/fonts';
+import {bitmapFonts} from '../lib/bitmap-fonts';
+import {isBitmap} from '../lib/format';
 import {changeFont} from '../reducers/font';
 import {getSelectedLeafItems} from '../helper/selection';
 import styles from '../components/font-dropdown/font-dropdown.css';
@@ -56,6 +58,8 @@ class FontDropdown extends React.Component {
         }
     }
     getFontName (font) {
+        const bitmapFont = bitmapFonts.find(item => item.family === font);
+        if (bitmapFont) return bitmapFont.name;
         switch (font) {
         case Fonts.CHINESE:
             return '中文';
@@ -69,47 +73,47 @@ class FontDropdown extends React.Component {
     }
     handleChangeFontSansSerif () {
         if (this.dropDown.isOpen()) {
-            this.props.changeFont(Fonts.SANS_SERIF);
+            this.props.onChangeFont(Fonts.SANS_SERIF);
         }
     }
     handleChangeFontSerif () {
         if (this.dropDown.isOpen()) {
-            this.props.changeFont(Fonts.SERIF);
+            this.props.onChangeFont(Fonts.SERIF);
         }
     }
     handleChangeFontHandwriting () {
         if (this.dropDown.isOpen()) {
-            this.props.changeFont(Fonts.HANDWRITING);
+            this.props.onChangeFont(Fonts.HANDWRITING);
         }
     }
     handleChangeFontMarker () {
         if (this.dropDown.isOpen()) {
-            this.props.changeFont(Fonts.MARKER);
+            this.props.onChangeFont(Fonts.MARKER);
         }
     }
     handleChangeFontCurly () {
         if (this.dropDown.isOpen()) {
-            this.props.changeFont(Fonts.CURLY);
+            this.props.onChangeFont(Fonts.CURLY);
         }
     }
     handleChangeFontPixel () {
         if (this.dropDown.isOpen()) {
-            this.props.changeFont(Fonts.PIXEL);
+            this.props.onChangeFont(Fonts.PIXEL);
         }
     }
     handleChangeFontChinese () {
         if (this.dropDown.isOpen()) {
-            this.props.changeFont(Fonts.CHINESE);
+            this.props.onChangeFont(Fonts.CHINESE);
         }
     }
     handleChangeFontJapanese () {
         if (this.dropDown.isOpen()) {
-            this.props.changeFont(Fonts.JAPANESE);
+            this.props.onChangeFont(Fonts.JAPANESE);
         }
     }
     handleChangeFontKorean () {
         if (this.dropDown.isOpen()) {
-            this.props.changeFont(Fonts.KOREAN);
+            this.props.onChangeFont(Fonts.KOREAN);
         }
     }
     handleChoose () {
@@ -133,7 +137,7 @@ class FontDropdown extends React.Component {
             }
         }
 
-        this.props.changeFont(this.savedFont);
+        this.props.onChangeFont(this.savedFont);
         this.savedFont = null;
         this.savedSelection = null;
     }
@@ -143,7 +147,9 @@ class FontDropdown extends React.Component {
     render () {
         return (
             <FontDropdownComponent
+                bitmapFonts={this.props.bitmap ? bitmapFonts : []}
                 componentRef={this.setDropdown}
+                onChangeFont={this.props.onChangeFont}
                 font={this.props.font}
                 getFontName={this.getFontName}
                 getFontStyle={this.getFontStyle}
@@ -165,16 +171,18 @@ class FontDropdown extends React.Component {
 }
 
 FontDropdown.propTypes = {
-    changeFont: PropTypes.func.isRequired,
+    bitmap: PropTypes.bool.isRequired,
+    onChangeFont: PropTypes.func.isRequired,
     font: PropTypes.string,
     onUpdateImage: PropTypes.func.isRequired
 };
 
 const mapStateToProps = state => ({
+    bitmap: isBitmap(state.scratchPaint.format),
     font: state.scratchPaint.font
 });
 const mapDispatchToProps = dispatch => ({
-    changeFont: font => {
+    onChangeFont: font => {
         dispatch(changeFont(font));
     }
 });

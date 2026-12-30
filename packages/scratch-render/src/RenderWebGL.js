@@ -1132,7 +1132,10 @@ class RenderWebGL extends EventEmitter {
             return false;
         }
 
-        candidateIDs = (candidateIDs || this._drawList).filter(id => {
+        // A candidate list limits eligibility. Its order can differ from the stage layers.
+        const eligible = candidateIDs && new Set(candidateIDs);
+        candidateIDs = this._drawList.filter(id => {
+            if (eligible && !eligible.has(id)) return false;
             const drawable = this._allDrawables[id];
             // default pick list ignores visible and ghosted sprites.
             if (drawable.getVisible() && drawable.getUniforms().u_ghost !== 0) {

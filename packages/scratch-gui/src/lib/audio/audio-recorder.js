@@ -1,11 +1,11 @@
 import 'get-float-time-domain-data';
 import getUserMedia from 'get-user-media-promise';
-import SharedAudioContext from './shared-audio-context.js';
+import getSharedAudioContext from './shared-audio-context.js';
 import {computeRMS, computeChunkedRMS} from './audio-util.js';
 
 class AudioRecorder {
     constructor () {
-        this.audioContext = new SharedAudioContext();
+        this.audioContext = getSharedAudioContext();
         this.bufferLength = 8192;
 
         this.userMediaStream = null;

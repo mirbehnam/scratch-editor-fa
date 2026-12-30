@@ -445,3 +445,86 @@ Validation completed: dependency installation from the official npm/GitHub sourc
 No source changes were required to adapt the existing customizations: incoming code touched dependency manifests, lockfiles and (Turbo only) the security filter. Custom bridges, local media, downloaded folders/names, gallery layout, RTL fixes, BYekan, language restrictions, tutorial removal, isolated quality packager/player, build targets and custom release/restore workflows remain intact. No push or remote release was performed.
 
 Original validation: general workspace `npm run build` passed. GUI Jest unit tests: 75 suites / 408 tests / 13 snapshots passed, one existing skipped test. VM unit tests: 2371 passed. Desktop downloaded-library tests: 6 passed. SVG tests retained two pixel-snapshot failures (15 pixels each); the pre-merge recovery source reproduced exactly the same failures on this Windows environment, while raw-vs-sanitized and raw-vs-canonicalized comparisons were both zero pixels. Snapshot fixtures and tolerances were not changed. The Windows Jest unit command was run directly with `--testPathPattern=test/unit`, avoiding the existing shell-escaped npm script pattern. Final offline/Windows packaging ran after the general build completed; its earlier overlapping packaging attempt was discarded.
+
+## 2026-12-21: selected develop updates (local Blocks / SVG / translations)
+
+Source reviewed: `origin/develop` at `ab2a198d5f5bbcb71b28e3cfde6c45b27553b0df`.
+Custom touch-controller work was checkpointed in `138f6d2895` before this update.
+This is a selective integration, not a full upstream merge or application version bump.
+
+1. Imported the upstream `packages/scratch-blocks` workspace (16.1.0, Blockly and
+   plugins 13.5.1). GUI/VM imports and media copying now use `@scratch/scratch-blocks`.
+   The existing RTL outline/comparison and Android number/procedure adapters remain.
+2. Imported SVG tag-prefix stripping and sanitation fixes with upstream regression
+   fixtures; namespaced SVG tags are normalized before DOMPurify.
+3. Imported slider localization, range and eyedropper fixes; the GUI stage prevents
+   the pointer's default action while sampling, and the loupe ignores pointer events.
+   New slider labels use BYekan.
+4. Included upstream Matrix LED and special field fixes in the local Blocks workspace.
+5. Pinned scratch-l10n to 6.2.22 across the affected GUI/VM/paint/Blocks consumers;
+   translation extraction now includes TS/TSX, and File Save uses the shared message.
+
+Unrelated analytics, dashboard/save toolbar, site-maintenance and VM network-service
+changes were excluded. Media-library JSON catalogs did not change; existing offline
+assets and downloaded media folders remain independent of this update.
+
+Build contracts: root build order starts with Blocks; GUI `build:android` compiles
+Blocks itself and includes only fa/ar plus built-in English. Standard Blocks builds
+retain all locales. GUI Babel compiles the Blocks distribution for Android targets.
+Auto Builder keeps the same commands and now checks that the Blocks package exists.
+No Turbo source or Android production code was changed by this integration.
+
+Validation completed before device packaging: Blocks unit 100 tests / 13 files,
+Blocks Chromium 58 tests / 12 files, GUI Jest 408 tests / 75 suites (1 skipped),
+SVG prefix/sanitize/fixup regressions 144 tests. Offline verifier passed 1347 assets.
+A limited Chromium benchmark creating 100 motion blocks five times measured
+[73.2, 53.0, 52.3, 52.6, 57.8] ms before and
+[68.8, 49.4, 47.3, 47.7, 46.3] ms after. This is a local smoke benchmark, not a
+performance guarantee for every project or device.
+
+Final verification: the full root `npm run build` and the final optimized offline
+build passed. Blocks ESLint/Prettier passed; scoped GUI and SVG lint had no errors
+(existing style/JSDoc warnings remain). Auto Builder Release build passed.
+The added eyedropper regression first failed and then passed with the correction
+in the pointer handler; the six Android stage-drag/colour tests passed.
+The persisted `test/playwright/custom-blocks.spec.js` passed in Chromium and the
+actual Windows x64 Electron application: fa/ar/en, both themes, comparisons,
+selected outlines, colour range/labels and procedure-dialog open/close.
+Both x64 and ia32 Windows 15.3.0 installers were regenerated from the final offline
+files. x64 was smoke-tested; ia32 was built but not launched.
+
+The original editor build was copied to the Android host's raw `assets/build`
+with the previous folder retained under `app/src/main/.autobuilder-backups/`.
+Turbo raw assets were not changed. Gradle built both-engine WebsiteDebug APK and
+AndroidTest APK successfully. The phone's installed app has a different signing
+certificate, so it was preserved. A temporary Gradle init script selected a separate
+application ID (`ir.behnamapps.fascratch.blocksupgradetest`) for device testing,
+without editing Android production source or changing the normal application ID.
+`BlocksUpgradeDeviceTest.originalEditorKeepsRtlFieldsAndProcedureFocus` passed on
+2412DPC0AG (AMLZSW75XOHQRSFU): three languages, both themes, outlines/comparisons,
+colour fields and procedure-dialog focus/close. This verifies a fresh isolated
+host instance; it is not an in-place migration test of the user's saved app data.
+The Android test source is in the host's `app/src/androidTest/.../editor/` directory.
+
+
+## ۳۰ دسامبر ۲۰۲۶، تطبیق آخرین تغییرات develop
+
+۱۷ کامیت بازهٔ ab2a198d5f تا a7672fa998 بررسی و تغییرهای تازهٔ این بازه به‌صورت
+انتخابی روی my-develop تطبیق داده شدند. پاک‌سازی دادهٔ Paper.js پیش از importJSON،
+به‌روزرسانی وابستگی‌های منتخب، و تنظیم WebGL در Selenium اعمال شدند. تغییرات محلی
+صدا، فونت بیت‌مپ، RTL، Blocks و بریج‌ها حفظ شدند. نسخهٔ ریشه 15.3.0 ثابت است.
+
+گزارش SHAها، اثر وابستگی‌ها، پشتیبان، تست‌ها، محدودیت‌ها و خروجی‌ها در
+[گزارش آپدیت](docs/UPSTREAM_UPDATE_2026-12-30.md) ثبت شده است. ۷۵ تست نقاشی،
+۴۰۷ تست GUI، ۱۰۰ تست واحد و ۵۸ تست مرورگری Blocks، ۱۴۴ تست SVG و ۲۳۷۱ تست VM
+موفق‌اند. تست‌های ساعت و چیدمان آیکون برای حذف وابستگی اتفاقی به زمان/شبکه اصلاح شدند.
+بیلد آفلاین، دو نصب‌کننده و اجرای واقعی Electron هر دو معماری موفق‌اند.
+انتقال به کلاینت Android، تست گوشی، commit، push و انتشار انجام نشده‌اند.
+
+
+### تحویل آپدیت با تأیید کاربر
+
+خروجی کامل ۱۶۰۰فایلی به assets/build کلاینت Android منتقل و با SHA256 تأیید شد.
+۱۷۴۵ فایل turbobuild بدون تغییر ماندند. مسیر پشتیبان بیلد قبلی و جزئیات ثبت و ارسال
+تغییرات در docs/UPSTREAM_UPDATE_2026-12-30.md آمده است. نسخهٔ محصول ثابت است.
+نقطهٔ بازیابی این ارسال توسط GitHub Actions روی سرور ساخته می‌شود.

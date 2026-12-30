@@ -30,8 +30,20 @@ const calculatePopupPosition = ({
     const modalEl = popupRef?.current;
     if (!el || !modalEl) return {};
 
-    const modalHeight = popupRef.current.getBoundingClientRect().height;
+    const modalRect = modalEl.getBoundingClientRect();
+    const modalHeight = modalRect.height;
     const targetRect = el.getBoundingClientRect();
+    const horizontal = side === PopupSide.LEFT || side === PopupSide.RIGHT;
+    const margin = 8;
+    if (horizontal) {
+        popupWidth = modalRect.width;
+        const availableLeft = targetRect.left - margin;
+        const availableRight = window.innerWidth - targetRect.right - margin;
+        const preferred = side === PopupSide.LEFT ? availableLeft : availableRight;
+        if (preferred < popupWidth + spaceForArrow) {
+            side = availableRight > availableLeft ? PopupSide.RIGHT : PopupSide.LEFT;
+        }
+    }
 
     let top = 0;
     let left = 0;
@@ -97,7 +109,15 @@ const calculatePopupPosition = ({
         break;
     }
 
-    return {top, left, arrowTop, arrowLeft};
+    if (horizontal) {
+        const originalLeft = left;
+        left = Math.max(margin, Math.min(left, window.innerWidth - popupWidth - margin));
+        top = Math.max(margin, Math.min(top, window.innerHeight - modalHeight - margin));
+        arrowTop = Math.max(top + margin, Math.min(arrowTop, top + modalHeight - arrowHeight - margin));
+        // On narrow screens the popup may overlap its anchor.
+        if (originalLeft !== left) return {top, left, hideArrow: true};
+    }
+    return {top, left, arrowTop, arrowLeft, side};
 };
 
 export default calculatePopupPosition;

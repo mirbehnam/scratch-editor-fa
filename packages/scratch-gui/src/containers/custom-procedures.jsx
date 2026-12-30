@@ -5,7 +5,7 @@ import React from 'react';
 import CustomProceduresComponent from '../components/custom-procedures/custom-procedures.jsx';
 import {PLATFORM} from '../lib/platform.js';
 import {getColorsForMode, colorModeMap} from '../lib/settings/color-mode';
-import * as ScratchBlocks from 'scratch-blocks';
+import * as ScratchBlocks from '@scratch/scratch-blocks';
 import {connect} from 'react-redux';
 
 const shouldAutoFocusEditor = platform => platform !== PLATFORM.ANDROID;

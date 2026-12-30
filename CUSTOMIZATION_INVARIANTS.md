@@ -73,3 +73,33 @@ WebView برنامه با User-Agent ویندوز اجرا می‌شود؛ تش�
 ## Downloaded sprites
 
 Preserve the Android private downloaded-sprite catalog and the Windows executable-adjacent `downloaded_sprites` folder. Both editors import complete `.sprite3` archives through read-only host APIs. See [docs/DOWNLOADED_SPRITES.md](docs/DOWNLOADED_SPRITES.md).
+
+## حذف و جابه‌جایی شکلک‌ها
+
+پنجرهٔ حذف باید نزدیک لبه‌ها در سمت دارای فضای کافی نمایش داده شود و هر دو دکمه در دسترس بمانند.
+در `RenderWebGL.pick` فهرست نامزدها فقط تعیین می‌کند کدام شکلک‌ها مجازند. اولویت انتخاب با ترتیب رسم لایه‌ها و پیکسل قابل لمس است.
+هنگام تغییر این دو مسیر، آزمون `packages/scratch-gui/test/playwright/sprite-layers.spec.js` را اجرا کنید.
+
+## Local Blocks upgrade contracts
+
+The selected December 2026 update uses `@scratch/scratch-blocks` from the local
+`packages/scratch-blocks` workspace with Blockly 13.5.1 and scratch-l10n 6.2.22.
+Do not restore the retired `scratch-blocks` import or its media path. Keep the
+custom `set-blocks-locale.js`, `rtl-selection-outline.js`, Android number-input
+adapter and procedure-dialog focus/lifecycle fixes installed on this workspace.
+Test comparison operators and the selected outline in fa/ar/en and both classic
+and cat-block themes. Theme changes replace the workspace: tests must resolve the
+live component again before checking fields.
+The offline build compiles Blocks first with BROWSERSLIST_ENV=android, includes
+only fa/ar locale modules plus built-in English, and transpiles its dist bundle
+through GUI Babel. Standard Blocks exports still include all upstream locales.
+This is a selectively updated fork, not a complete merge of upstream 16.1.0;
+unrelated analytics and VM service changes were excluded.
+
+
+## دادهٔ Paper.js بازگشتی از SVG
+
+پیش از بازسازی تصویر در والد، خروجی sandbox باید از sanitizePaperJSON عبور کند.
+metadata داخل data-paper-data فقط مقدارهای سادهٔ موردنیاز نقاشی را نگه دارد.
+پاک‌سازی SVG پیش از ارسال به sandbox و صف/لغو import هم‌زمان حفظ شوند.
+این قرارداد شامل فونت‌های بیت‌مپ، تبدیل تصویر و ساختار استاندارد فایل پروژه نیز هست.

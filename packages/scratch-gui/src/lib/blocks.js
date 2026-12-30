@@ -6,7 +6,7 @@ import installRtlSelectionOutline from './rtl-selection-outline';
  * @returns {ScratchBlocks} ScratchBlocks connected with the vm
  */
 export default function (vm) {
-    const ScratchBlocks = require('scratch-blocks');
+    const ScratchBlocks = require('@scratch/scratch-blocks');
     installRtlSelectionOutline(ScratchBlocks);
 
     const jsonForMenuBlock = function (name, menuOptionsFn, category, start) {

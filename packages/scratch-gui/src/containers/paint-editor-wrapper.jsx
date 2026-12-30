@@ -6,6 +6,7 @@ import PaintEditor from '@scratch/scratch-paint';
 import {inlineSvgFonts} from '@scratch/scratch-svg-renderer';
 
 import {connect} from 'react-redux';
+import BitmapFontTip from '../components/bitmap-font-tip/bitmap-font-tip.jsx';
 
 class PaintEditorWrapper extends React.Component {
     constructor (props) {
@@ -48,13 +49,16 @@ class PaintEditorWrapper extends React.Component {
         } = this.props;
 
         return (
-            <PaintEditor
-                {...componentProps}
-                image={vm.getCostume(selectedCostumeIndex)}
-                onUpdateImage={this.handleUpdateImage}
-                onUpdateName={this.handleUpdateName}
-                fontInlineFn={inlineSvgFonts}
-            />
+            <React.Fragment>
+                <PaintEditor
+                    {...componentProps}
+                    image={vm.getCostume(selectedCostumeIndex)}
+                    onUpdateImage={this.handleUpdateImage}
+                    onUpdateName={this.handleUpdateName}
+                    fontInlineFn={inlineSvgFonts}
+                />
+                <BitmapFontTip />
+            </React.Fragment>
         );
     }
 }

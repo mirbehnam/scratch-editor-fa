@@ -1,8 +1,8 @@
-import SharedAudioContext from './shared-audio-context.js';
+import getSharedAudioContext from './shared-audio-context.js';
 
 class AudioBufferPlayer {
     constructor (samples, sampleRate) {
-        this.audioContext = new SharedAudioContext();
+        this.audioContext = getSharedAudioContext();
         this.buffer = this.audioContext.createBuffer(1, samples.length, sampleRate);
         this.buffer.getChannelData(0).set(samples);
         this.source = null;

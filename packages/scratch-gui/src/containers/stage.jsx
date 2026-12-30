@@ -274,6 +274,7 @@ class Stage extends React.Component {
             this.pickY = mousePosition[1];
             // Immediately update the color picker info
             this.setState({colorInfo: this.getColorInfo(this.pickX, this.pickY)});
+            e.preventDefault();
         } else {
             if ((e.button === 0 || (window.TouchEvent && e instanceof TouchEvent)) &&
                 !(this.isTouchGesture && this.props.blockTouchDrag)) {

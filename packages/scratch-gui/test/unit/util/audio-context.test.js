@@ -4,35 +4,17 @@ WebAudioTestAPI.setState({
     'AudioContext#resume': 'enabled'
 });
 
-import SharedAudioContext from '../../../src/lib/audio/shared-audio-context';
+import getSharedAudioContext from '../../../src/lib/audio/shared-audio-context';
+import AudioBufferPlayer from '../../../src/lib/audio/audio-buffer-player';
 
 describe('Shared Audio Context', () => {
-    const audioContext = new AudioContext();
-
-    test('returns empty object without user gesture', () => {
-        const sharedAudioContext = new SharedAudioContext();
-        expect(sharedAudioContext).toMatchObject({});
-    });
-
-    test('returns AudioContext when mousedown is triggered', () => {
-        const sharedAudioContext1 = new SharedAudioContext();
-        expect(sharedAudioContext1).toMatchObject({});
-
-        const event = new Event('mousedown');
-        document.dispatchEvent(event);
-
-        const sharedAudioContext2 = new SharedAudioContext();
-        expect(sharedAudioContext2).toMatchObject(audioContext);
-    });
-
-    test('returns AudioContext when touchstart is triggered', () => {
-        const sharedAudioContext1 = new SharedAudioContext();
-        expect(sharedAudioContext1).toMatchObject({});
-
-        const event = new Event('touchstart');
-        document.dispatchEvent(event);
-
-        const sharedAudioContext2 = new SharedAudioContext();
-        expect(sharedAudioContext2).toMatchObject(audioContext);
+    test('can open the sound tab before a document gesture and reuse the same context afterwards', () => {
+        const samples = new Float32Array([0.25, -0.5]);
+        const player = new AudioBufferPlayer(samples, 22050);
+        expect(player.buffer.getChannelData(0)).toEqual(samples);
+        for (const gesture of ['touchstart', 'mousedown', 'keydown']) {
+            document.dispatchEvent(new Event(gesture));
+            expect(getSharedAudioContext()).toBe(player.audioContext);
+        }
     });
 });

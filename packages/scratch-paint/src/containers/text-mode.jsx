@@ -4,6 +4,7 @@ import React from 'react';
 import {connect} from 'react-redux';
 import bindAll from 'lodash.bindall';
 import Fonts from '../lib/fonts';
+import {isBitmapFont} from '../lib/bitmap-fonts';
 import Modes from '../lib/modes';
 import ColorStyleProptype from '../lib/color-style-proptype';
 import {MIXED} from '../helper/style-path';
@@ -96,8 +97,7 @@ class TextMode extends React.Component {
         } else if (fillColorPresent && !strokeColorPresent) {
             this.props.onChangeStrokeColor(null);
         }
-        if (!nextProps.font || Object.keys(Fonts).map(key => Fonts[key])
-            .indexOf(nextProps.font) < 0) {
+        if (!Object.values(Fonts).includes(nextProps.font) && !(nextProps.isBitmap && isBitmapFont(nextProps.font))) {
             this.props.changeFont(Fonts.SANS_SERIF);
         }
 

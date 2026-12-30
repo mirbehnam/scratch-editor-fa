@@ -1,0 +1,57 @@
+{
+  "before": [
+    {
+      "ready": 2120,
+      "blocks": 68.5
+    },
+    {
+      "ready": 1733,
+      "blocks": 73
+    },
+    {
+      "ready": 1690,
+      "blocks": 58.5
+    },
+    {
+      "ready": 1869,
+      "blocks": 76.89999999850988
+    },
+    {
+      "ready": 1646,
+      "blocks": 71.5
+    }
+  ],
+  "after": [
+    {
+      "ready": 2239,
+      "blocks": 57.79999999701977
+    },
+    {
+      "ready": 1612,
+      "blocks": 54.599999994039536
+    },
+    {
+      "ready": 1670,
+      "blocks": 67.59999999403954
+    },
+    {
+      "ready": 1753,
+      "blocks": 52.69999998807907
+    },
+    {
+      "ready": 1642,
+      "blocks": 56.70000000298023
+    }
+  ],
+  "method": "Chrome, 1280x800, 5 fresh contexts, external network blocked, create/render 100 motion blocks after ready plus 500 ms settle. No concurrent build/test during final after run. Measurements made hours apart on the same host.",
+  "medians": {
+    "before": {
+      "ready": 1733,
+      "blocks": 71.5
+    },
+    "after": {
+      "ready": 1670,
+      "blocks": 56.70000000298023
+    }
+  }
+}

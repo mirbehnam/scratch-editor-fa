@@ -20,7 +20,11 @@ import viewBoundsReducer from './view-bounds';
 import undoReducer from './undo';
 import zoomLevelsReducer from './zoom-levels';
 
-export default combineReducers({
+import {isBitmap} from '../lib/format';
+import {isBitmapFont} from '../lib/bitmap-fonts';
+import Fonts from '../lib/fonts';
+
+const reducePaint = combineReducers({
     mode: modeReducer,
     bitBrushSize: bitBrushSizeReducer,
     bitEraserSize: bitEraserSizeReducer,
@@ -42,3 +46,13 @@ export default combineReducers({
     viewBounds: viewBoundsReducer,
     zoomLevels: zoomLevelsReducer
 });
+
+const scratchPaintReducer = (state, action) => {
+    const next = reducePaint(state, action);
+    if (!isBitmap(next.format) && isBitmapFont(next.font)) {
+        return {...next, font: Fonts.SANS_SERIF};
+    }
+    return next;
+};
+
+export default scratchPaintReducer;

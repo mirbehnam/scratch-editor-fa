@@ -62,7 +62,8 @@ const baseConfig = new ScratchWebpackConfigBuilder(
     .addModuleRule({
         test: /\.[cm]?jsx?$/,
         include: [
-            /node_modules[\\/]@scratch[\\/]scratch-paint[\\/]src[\\/]/
+            /node_modules[\\/]@scratch[\\/]scratch-paint[\\/]src[\\/]/,
+            /node_modules[\\/]@scratch[\\/]scratch-blocks[\\/]dist[\\/]/
         ],
         loader: 'babel-loader',
         options: {
@@ -91,11 +92,11 @@ const baseConfig = new ScratchWebpackConfigBuilder(
                 to: 'quality-packager'
             },
             {
-                from: '../../node_modules/scratch-blocks/media',
+                from: '../../node_modules/@scratch/scratch-blocks/media',
                 to: 'static/blocks-media/default'
             },
             {
-                from: '../../node_modules/scratch-blocks/media',
+                from: '../../node_modules/@scratch/scratch-blocks/media',
                 to: 'static/blocks-media/high-contrast'
             },
             {

@@ -1,0 +1,53 @@
+@import "../../css/colors.css";
+
+.tip.tip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: 25rem;
+    max-width: 94%;
+    max-height: 94%;
+    overflow-y: auto;
+}
+
+.body {
+    background: $ui-white;
+    padding: 1.25rem;
+}
+
+.body p {
+    margin: 0 0 1rem;
+    line-height: 1.8;
+}
+
+.actions, .actions label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+}
+
+.actions {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: .9rem;
+}
+
+.actions input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: $looks-secondary;
+}
+
+.actions button {
+    background: $looks-secondary;
+    color: $ui-white;
+    padding: .5rem 1.2rem;
+    border: 0;
+    border-radius: .5rem;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}

@@ -2,6 +2,7 @@
 @import "../../css/units.css";
 
 .mod-menu-item {
+    flex-shrink: 0;
     display: flex;
     margin: 0 -$grid-unit;
     min-width: 6.25rem;
@@ -21,6 +22,9 @@
 }
 
 .mod-context-menu {
+    max-height: 46vh;
+    overflow-y: auto;
+    padding: 0 $grid-unit;
     display: flex;
     flex-direction: column;
 }

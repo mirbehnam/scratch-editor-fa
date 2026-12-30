@@ -60,6 +60,19 @@ describe('Android stage drag lock', () => {
         expect(stage.state.isDragging).toBe(false);
     });
 
+    test('colour picking prevents the pointer default and continues sampling', () => {
+        stage.props = {...stage.props, isColorPicking: true};
+        stage.getColorInfo = jest.fn(() => ({color: {r: 0, g: 0, b: 0}}));
+        const event = touch();
+        event.preventDefault = jest.fn();
+        stage.onMouseDown(event);
+        expect(event.preventDefault).toHaveBeenCalled();
+        stage.startColorPickingLoop();
+        expect(() => jest.advanceTimersByTime(60)).not.toThrow();
+        stage.stopColorPickingLoop();
+        expect(stage.getColorInfo).toHaveBeenCalledWith(20, 30);
+    });
+
     test('a physical mouse still starts a drag even when the touch lock is active', () => {
         stage.onMouseDown(new MouseEvent('mousedown', {button: 0, clientX: 20, clientY: 30}));
         jest.advanceTimersByTime(400);

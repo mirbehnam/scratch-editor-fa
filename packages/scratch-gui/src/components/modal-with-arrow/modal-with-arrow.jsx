@@ -39,7 +39,7 @@ const ModalWithArrow = ({
         arrowWidth
     } = layoutConfig;
 
-    const arrowIcon = SIDE_TO_ARROW_ICON[side];
+    const arrowIcon = SIDE_TO_ARROW_ICON[pos.side || side];
     const [rotatedArrowWidth, rotatedArrowHeight] =
         (side === PopupSide.UP || side === PopupSide.DOWN) ?
             [arrowWidth, arrowHeight] : [arrowHeight, arrowWidth];
@@ -104,13 +104,18 @@ const ModalWithArrow = ({
                     content: {
                         top: pos.top,
                         left: pos.left,
-                        width: modalWidth
+                        width: modalWidth,
+                        ...(side === PopupSide.LEFT || side === PopupSide.RIGHT ? {
+                            maxWidth: 'calc(100% - 16px)',
+                            maxHeight: 'calc(100% - 16px)',
+                            overflowY: 'auto'
+                        } : {})
                     }
                 }}
             >
                 {children}
             </ReactModal>
-            {arrowIcon && (
+            {arrowIcon && !pos.hideArrow && (
                 <img
                     src={arrowIcon}
                     alt=""

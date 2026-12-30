@@ -23,6 +23,11 @@ const mergeEditorMessages = (interfaceMessages, extensionMessages, paintEditorMe
 
 const localeMessageOverrides = {
     ar: {
+        'gui.bitmapFonts.title': 'الخطوط الفارسية',
+        'gui.bitmapFonts.hint':
+            'لاستخدام الخطوط الفارسية الجميلة، انقر على «تحويل إلى صورة نقطية» ثم اكتب النص.',
+        'gui.bitmapFonts.hide': 'لا تعرض مجددًا',
+        'gui.bitmapFonts.dismiss': 'فهمت',
         'gui.spriteLibrary.downloaded': 'تم تنزيلها',
         'gui.spriteLibrary.downloadFailed': 'تعذر فتح هذه الشخصية المنزلة.',
         ...packagerMessages.ar,
@@ -37,6 +42,11 @@ const localeMessageOverrides = {
         'gui.sharedMessages.loadFromComputerTitle': 'تحميل من جهاز الكمبيوتر'
     },
     fa: {
+        'gui.bitmapFonts.title': 'فونت‌های فارسی',
+        'gui.bitmapFonts.hint':
+            'برای استفاده از فونت‌های زیبای فارسی، روی «تبدیل به بیت‌مپ» کلیک کنید و سپس متن خود را بنویسید.',
+        'gui.bitmapFonts.hide': 'دیگر نمایش نده',
+        'gui.bitmapFonts.dismiss': 'متوجه شدم',
         'gui.spriteLibrary.downloaded': 'دانلودی‌ها',
         'gui.spriteLibrary.downloadFailed': 'بازکردن این شکلک دانلودشده انجام نشد.',
         ...packagerMessages.fa,

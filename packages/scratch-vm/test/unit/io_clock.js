@@ -18,6 +18,10 @@ test('spec', t => {
 test('cycle', t => {
     const rt = new Runtime();
     const c = new Clock(rt);
+    // Advancing a frame must advance the test clock even within the same wall-clock millisecond.
+    rt.updateCurrentMSecs = () => {
+        rt.currentMSecs += 1;
+    };
 
     t.ok(c.projectTimer() <= 0.1);
     setTimeout(() => {

@@ -6,6 +6,13 @@ storage, localization, or editor UI, read [CUSTOMIZATION_INVARIANTS.md](CUSTOMIZ
 and preserve its contracts. [MY_DEVELOP_CHANGES.md](MY_DEVELOP_CHANGES.md) records
 the detailed history and build commands.
 
+Before checking or integrating upstream updates, read
+[docs/UPSTREAM_UPDATE_GUIDE.md](docs/UPSTREAM_UPDATE_GUIDE.md). It defines the
+required review/report-first process, approval scope, per-change adaptation,
+customization checks, performance validation, safe builds and device testing.
+A request to check for updates does not authorize applying them. Explain findings
+before implementation and preserve the user's existing customization contracts.
+
 The custom release workflow (`.github/workflows/custom-release.yml`) builds offline
 Android assets and both Windows installers on GitHub when `my-develop` advances its
 root package version or a `vX.Y.Z-fa.N` tag is pushed. Preserve this explicit exception
@@ -90,6 +97,7 @@ rejected by the pre-commit hook.
 
 ```text
 packages/
+├── scratch-blocks/         Blockly-based visual block editor
 ├── scratch-gui/            React-based editor UI
 ├── scratch-vm/             Virtual machine that runs Scratch projects
 ├── scratch-render/         WebGL renderer for the stage
@@ -103,6 +111,7 @@ scripts/                    Monorepo-level utility scripts
 
 | Package | Language | Bundler | Tests |
 | - | - | - | - |
+| `scratch-blocks` | TypeScript | webpack | Vitest (unit + Playwright browser) |
 | `scratch-gui` | JavaScript / JSX (some TypeScript) | webpack | Jest |
 | `scratch-vm` | JavaScript | webpack | Tap |
 | `scratch-render` | JavaScript | webpack | Tap |
@@ -210,3 +219,24 @@ The Android host owns shared-media deduplication; do not deduplicate its raw inp
 See [docs/DOWNLOADED_SPRITES.md](docs/DOWNLOADED_SPRITES.md) for the persistent Android folder, read-only host API, Windows executable-adjacent folder, sample sprite and build contracts. Preserve this library during asset replacement and upstream updates.
 
 Downloaded backdrops and sounds share the persistent downloaded library contract; see docs/DOWNLOADED_SPRITES.md. Preserve all three host folders when replacing editor assets.
+
+## Local Scratch Blocks workspace
+
+`packages/scratch-blocks` provides `@scratch/scratch-blocks` (Blockly 13.5.1).
+Build it before GUI or VM consumers. The GUI `build:android` command does this
+itself with `npm --prefix ../scratch-blocks run build`; root workspace build order
+also places Blocks first. Android builds include only Arabic/Persian translation
+modules plus built-in English, while the standard package retains all locales.
+GUI Babel must transpile the compiled Blocks bundle for the Android browser targets.
+Run `npm run test:unit --workspace=packages/scratch-blocks` and
+`npm run test:browser --workspace=packages/scratch-blocks`. An installed Chromium
+can be selected using `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
+
+
+## Paper.js SVG import boundary
+
+Read docs/UPSTREAM_UPDATE_2026-12-30.md for the selected develop update at a7672fa998.
+Keep sanitizePaperJSON between the sandbox response and activeLayer.importJSON.
+Only scalar metadata from data-paper-data may reach Paper.js's deserializer.
+Preserve the SVG sanitization before sandbox import and run scratch-paint's
+sanitize-paper-json and sanitize-svg-import tests when changing this boundary.

@@ -99,3 +99,7 @@
     min-width: auto;
     min-height: auto;
 }
+
+:global(.fieldColourSliderLabel) {
+    font-family: "BYekan", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}

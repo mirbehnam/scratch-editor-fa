@@ -1,31 +1,29 @@
 import StartAudioContext from 'startaudiocontext';
 import bowser from 'bowser';
 
-let AUDIO_CONTEXT;
+let audioContext;
+
+// The sound tab can mount before any document input, e.g. through a native command.
+// A suspended context can already create buffers. StartAudioContext unlocks playback on interaction.
+const getSharedAudioContext = () => {
+    if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        StartAudioContext(audioContext);
+    }
+    return audioContext;
+};
 
 if (!bowser.msie) {
-    /**
-     * AudioContext can be initialized only when user interaction event happens
-     */
     const initAudioContext = () => {
         document.removeEventListener('mousedown', initAudioContext);
         document.removeEventListener('touchstart', initAudioContext);
         document.removeEventListener('keydown', initAudioContext);
-        if (AUDIO_CONTEXT) return;
-
-        AUDIO_CONTEXT = new (window.AudioContext ||
-            window.webkitAudioContext)();
-        StartAudioContext(AUDIO_CONTEXT);
+        const context = getSharedAudioContext();
+        if (context.state === 'suspended') context.resume();
     };
     document.addEventListener('mousedown', initAudioContext);
     document.addEventListener('touchstart', initAudioContext);
     document.addEventListener('keydown', initAudioContext);
 }
 
-/**
- * Wrap browser AudioContext because we shouldn't create more than one
- * @returns {AudioContext} The singleton AudioContext
- */
-export default function () {
-    return AUDIO_CONTEXT;
-}
+export default getSharedAudioContext;

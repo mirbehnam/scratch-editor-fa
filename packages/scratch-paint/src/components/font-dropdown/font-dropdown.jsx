@@ -8,12 +8,45 @@ import InputGroup from '../input-group/input-group.jsx';
 import Fonts from '../../lib/fonts';
 import styles from './font-dropdown.css';
 
+const BitmapFontButton = ({family, name, onChangeFont, onChoose}) => {
+    const handleHover = React.useCallback(() => onChangeFont(family), [family, onChangeFont]);
+    const handleChoose = React.useCallback(() => {
+        handleHover();
+        onChoose();
+    }, [handleHover, onChoose]);
+    return (
+        <Button
+            className={styles.modMenuItem}
+            onClick={handleChoose}
+            onMouseOver={handleHover}
+        >
+            <span style={{fontFamily: family}}>{name}</span>
+        </Button>
+    );
+};
+
+BitmapFontButton.propTypes = {
+    family: PropTypes.string.isRequired,
+    name: PropTypes.string.isRequired,
+    onChangeFont: PropTypes.func.isRequired,
+    onChoose: PropTypes.func.isRequired
+};
+
 const ModeToolsComponent = props => (
     <Dropdown
         className={classNames(styles.modUnselect, styles.fontDropdown)}
         enterExitTransitionDurationMs={60}
         popoverContent={
             <InputGroup className={styles.modContextMenu}>
+                {props.bitmapFonts.map(({family, name}) => (
+                    <BitmapFontButton
+                        family={family}
+                        key={family}
+                        name={name}
+                        onChangeFont={props.onChangeFont}
+                        onChoose={props.onChoose}
+                    />
+                ))}
                 <Button
                     className={classNames(styles.modMenuItem)}
                     onClick={props.onChoose}
@@ -102,13 +135,21 @@ const ModeToolsComponent = props => (
         onOpen={props.onOpenDropdown}
         onOuterAction={props.onClickOutsideDropdown}
     >
-        <span className={classNames(props.getFontStyle(props.font), styles.displayedFontName)}>
+        <span
+            className={classNames(props.getFontStyle(props.font), styles.displayedFontName)}
+            style={props.bitmapFonts.some(item => item.family === props.font) ? {fontFamily: props.font} : null}
+        >
             {props.getFontName(props.font)}
         </span>
     </Dropdown>
 );
 
 ModeToolsComponent.propTypes = {
+    bitmapFonts: PropTypes.arrayOf(PropTypes.shape({
+        family: PropTypes.string.isRequired,
+        name: PropTypes.string.isRequired
+    })).isRequired,
+    onChangeFont: PropTypes.func.isRequired,
     componentRef: PropTypes.func.isRequired,
     font: PropTypes.string,
     getFontName: PropTypes.func.isRequired,
